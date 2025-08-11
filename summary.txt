@@ -1,0 +1,223 @@
+Phase 1: Setup and Basic Structure (Environment & Core User Management)
+
+User roles: 
+    manage their tasks
+    create, view, edit , and delete tasks
+Admin roles;
+    user roles
+    assign task to users
+    approve or reject user accounts
+
+Database:
+    name: task_manager
+    users table: id, username, password, email, role, approved
+    tasks table: id, title, description, due_date, status, user_id, created_at
+
+Files:
+    index.php (login/regisration)
+    register.php (registration form)
+    dashboard.php (user dashboard)
+    admin_dashboard.php (admin dashboard)
+    - forms for login, registration and task input
+
+
+Phase 2: User Authentication and Registration (PHP & MySQL Interaction)
+
+Databse Connection:
+    db.connect.php (connect to database script)
+
+User Registration:
+    register.php (registration form)
+    register_process.php (validation, password hashing, databse insert)
+
+User Login:
+    index.php (login form)
+    login_process.php (authentication, session management, role-based redirection)
+
+Session management
+    session_start() implementation
+    Logout functionality
+
+
+Phase 3: Admin Approval and Task Management (Admin Functionality)
+
+Admin Dashboard (admin_dashboard.php):
+    User list & approval status display
+    User account approval/rejection functionality
+    Overall task list with assigned user information
+    Task assignment to users
+    View, edit, delete display
+
+User Approval Logic:
+    PHP scripts for updating users approved status
+
+Task Assignment:
+    Task forms with user selection dropdown
+    Tasks table user_id updates
+    Tasks displayed with assigned user names
+
+
+Phase 4: User Dashboard (User Functionality)
+
+User Dashboard (dashboard.php):
+    Display of user's assigned tasks only
+    User task CRUD (Create, Read, Update, and Delete) operations
+    Restriction of access to unassigned tasks
+
+Task Filtering and Sorting:
+    Status, due_date, and other Filtering
+    Sorting by due date, creation date, etc
+
+
+Phase 5: Enhancements (Security, User Experience, Advanced Features)
+
+Input Vaidation and Sanitization:
+    Comprehensive input validation
+    Data sanitization to PREVENT XSS and SQL injection
+
+Password Security:
+    Strong password hashing
+    Password reset functionality (optional)
+
+Error Handlimg:
+    Robust error handdling for database and from operationsUser-friendly error messages
+    User-friendly error messages
+
+User Interface Improvements:
+    Enhanced UI/UX ()
+    Responsive design
+
+Role-Based Access Control (RBAC):
+    Strict access control based on user roles
+
+Ajax for Approvals and Task Status Updates:
+    Ajax implementation for smooth updates
+
+
+
+Project Breakdown (OOP-Oriented):
+
+Phase 1: Setup and Basic Structure (Environment, Database, and Core Classes)
+    1. Environment Setup: (Same as before)
+
+    2. Database Setup: (Same as before)
+
+    3. Core Classes:
+        
+        a. Database.php:
+            i. Handles database connection and queries.
+            ii. Methods: connect(), query(), fetch(), fetchAll().
+
+        b. User.php:
+                i. Represents a user.
+                ii. Properties: id, username, email, role, approved.
+                iii. Methods: register(), login(), approve(), getUsers().
+        c. Task.php:
+            i. Represents a task.
+            ii. Properties: id, title, description, dueDate, status, userId.
+            iii. Methods: create(), read(), update(), delete(), getTasksByUser(),
+            getTasks().
+        d. Auth.php:
+            i. Handles authentication and session management.
+            ii. methods: isLoggedIn(), logout(), getUserID(), getUserRole().
+    
+    4. Basic HTML Structure: (Same as before)
+        a. index.php (login/registration).
+            b. register.php (registration form).
+            c. dashboard.php (user dashboard).
+            d. admin_dashboard.php (admin dashboard).
+            e. Forms for login, registration, and task input.
+
+
+
+Phase 2: User Authentication and Registration (OOP Implementation)
+
+1. Database Interaction (Using Database.php):
+    a. Instantiate the Database class in relevant scripts.
+    b. Use Database methods for all database operations.
+
+
+2. User Registration (Using User.php):
+    a. register.php: Form data submission.
+    b. register_process.php:
+    i. Instantiate the User class.
+    ii. Call the register() method, passing form data.
+
+
+3. User Login (Using User.php and Auth.php):
+    a. index.php: Login form.
+    b. login_process.php:
+    i. Instantiate the User class.
+    ii. Call the login() method.
+    iii. Instantiate the Auth class.
+    iv. Use Auth methods for session management and redirection.
+
+
+4. Session Management (Using Auth.php):
+    a. Use Auth::isLoggedIn(), Auth::logout(), Auth::getUserID(),
+    Auth::getUserRole() for session and user role management.
+
+
+
+Phase 3: Admin Approval and Task Management (OOP Implementation)
+
+1. Admin Dashboard (admin_dashboard.php) (Using User.php and Task.php):
+    a. Instantiate User and Task classes.
+    b. Use User::getUsers() to retrieve user data.
+    c. Use User::approve() to update user approval status.
+    d. Use Task::getTasks() to retrieve all tasks.
+    e. Use Task methods for CRUD operations.
+
+2. User Approval Logic (Using User.php):
+    a. Call User::approve() to update the database.
+
+3. Task Assignment (Using Task.php):
+    a. Use Task::create() and Task::update() to assign tasks to users.
+    b. Display assigned user names using User data.
+
+
+
+Phase 4: User Dashboard (OOP Implementation)
+
+1. User Dashboard (dashboard.php) (Using Task.php):
+    a. Instantiate the Task class.
+    b. Use Task::getTasksByUser() to retrieve user's tasks.
+    c. Use Task methods for CRUD operations (for user's tasks).
+
+2. Task Filtering and Sorting (Using Task.php):
+    a. Implement filtering and sorting logic within the Task class methods.
+    Phase 5: Enhancements (Security, User Experience, Advanced OOP Concepts)
+    1. Input Validation and Sanitization:
+    a. Create a Validator class to handle input validation.
+    b. Sanitize data within the Database class or dedicated methods.
+    2. Password Security:
+    a. Implement password hashing within the User class.
+    b. Consider creating a Password class for password-related operations.
+
+3. Error Handling:
+    a. Implement exception handling within class methods.
+    b. Create custom exception classes for specific errors.
+
+4. User Interface Improvements:
+    a. Use OOP principles to organize UI-related code.
+
+5. Role-Based Access Control:
+    a. Implement role-based access checks within the Auth and relevant classes.
+
+6. Ajax for Approvals and Task Status Updates:
+    a. Create API endpoints using OOP classes to handle Ajax requests.
+    b. Use JSON for data exchange.
+
+
+
+OOP Principles to Emphasize:
+    • Encapsulation: Group related data and methods within classes.
+    • Abstraction: Hide complex implementation details behind simple interfaces.
+    • Inheritance: (If applicable) Create base classes and extend them for specific
+    functionality.
+    • Polymorphism: (If applicable) Use interfaces or abstract classes to define common
+    behaviors.
+    • Single Responsibility Principle: Each class should have a single, well-defined
+    purpose.
+    • Dependency Injection: Pass dependencies to classes instead of creating them
+    within the class.
